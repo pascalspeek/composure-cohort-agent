@@ -1,0 +1,10 @@
+[project]
+name = "capstone-cohort-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "authlib>=1.7.2",
+    "google-adk==2.3.0",
+]

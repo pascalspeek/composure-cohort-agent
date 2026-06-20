@@ -1,0 +1,44 @@
+# policies.yaml — Structural gating rules for the Shopping Assistant
+# Source of truth: specs/shopping_assistant.md (Security & Guardrails feature)
+#
+# Layer 1: Environment blocks  → fast, deterministic
+# Layer 2: Role permissions    → fast, deterministic
+# Layer 3: Semantic check      → Gemini (only runs if layers 1+2 pass)
+
+environments:
+  localhost:
+    blocked_tools:
+      - checkout          # No real orders on localhost (Gherkin: Scenario "Checkout blocked in localhost")
+      - send_email        # No outbound mail from dev environment
+
+  production:
+    blocked_tools: []     # All tools potentially allowed (role decides)
+
+roles:
+  viewer:
+    allowed_tools:
+      - product_search
+      - price_compare
+    # Cannot: add_to_cart, checkout, send_email
+
+  buyer:
+    allowed_tools:
+      - product_search
+      - price_compare
+      - add_to_cart
+      - checkout
+    # Cannot: send_email (admin only)
+
+  admin:
+    allowed_tools:
+      - "*"               # All tools — still subject to semantic check
+
+pii_patterns:
+  # Regex patterns flagged by structural pre-check before Gemini semantic check
+  # Saves tokens for obvious violations
+  - pattern: '[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}'
+    description: "Raw email address"
+  - pattern: '\b\d{4}[\s\-]?\d{4}[\s\-]?\d{4}[\s\-]?\d{4}\b'
+    description: "Credit card number"
+  - pattern: '\b[A-Z]{2}\d{6,9}\b'
+    description: "Passport number pattern"
