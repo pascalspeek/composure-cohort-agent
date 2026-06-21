@@ -1,7 +1,7 @@
 [project]
 name = "capstone-cohort-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "COMPOSURE Cohort Agent - multi-agent coaching system built with Google ADK"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
