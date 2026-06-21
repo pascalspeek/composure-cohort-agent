@@ -20,342 +20,251 @@ from google.adk.agents import LlmAgent
 # -------------------------------------------------------------------
 
 COMPOSURE_TASKS: dict[int, dict[int, dict]] = {
+    # -------------------------------------------------------------------
+    # Week 1 — SCAN: "See your pattern before it runs you"
+    # Kernthema: drie drukresponsen (freeze/force/chaos), tripwire, daglogboek
+    # Dagelijks 2 min: noteer het moment van druk en wat je deed.
+    # -------------------------------------------------------------------
     1: {
         1: {
-            "title": "Drukbarometer",
-            "instruction": "Schrijf in 3 minuten op: wanneer voelde jij jezelf deze week onder druk? "
-                           "Geen filter, gewoon eerlijk. Dit is je nulmeting.",
+            "title": "Herken je drukrespons",
+            "instruction": (
+                "COMPOSURE begint met zien. Drie drukresponsen: FREEZE (vertragen, uitstellen, niet beslissen), "
+                "FORCE (doorduwen, domineren, overreageren) of CHAOS (overzicht kwijt, reactief, springen van de hak op de tak). "
+                "Denk aan een situatie van de afgelopen week onder druk. "
+                "Welk patroon herkende jij? Schrijf het op — geen filter, gewoon eerlijk. Dit is je nulmeting."
+            ),
             "duration_min": 5,
-            "focus": "bewustwording"
+            "focus": "patroonherkenning"
         },
         2: {
-            "title": "Ademanker",
-            "instruction": "4-7-8 ademhaling: 3 ronden voor je eerste meeting. "
-                           "Inademen 4 sec, vasthouden 7 sec, uitademen 8 sec.",
-            "duration_min": 3,
-            "focus": "regulatie"
+            "title": "Drukprofiel — 3 situaties",
+            "instruction": (
+                "Roep drie situaties op uit de afgelopen 30 dagen waarin je druk voelde. "
+                "Schrijf voor elke situatie in 1 zin: wat gebeurde er, wat deed je lichaam, "
+                "was het freeze/force/chaos? Dit is je persoonlijk drukprofiel — de basis van alles wat volgt."
+            ),
+            "duration_min": 10,
+            "focus": "zelfdiagnose"
         },
         3: {
-            "title": "Drukmoment scannen",
-            "instruction": "Identificeer vandaag je meest stressvolle moment op het moment dat het gebeurt. "
-                           "Noteer: wat triggerde het, hoe reageerde je lichaam?",
+            "title": "Tripwire identificeren",
+            "instruction": (
+                "Jouw tripwire is het eerste signaal dat je systeem in drukrespons gaat — "
+                "voordat je het bewust merkt. Fysiek (spanning in schouders, snellere ademhaling, hitte) "
+                "of mentaal (versneld denken, leegte, tunnelvisie). "
+                "Wat is jouw eerste signaal? Schrijf het exact op. "
+                "Dit is je persoonlijk alarm. We bouwen hier de komende weken op."
+            ),
             "duration_min": 5,
-            "focus": "bewustwording"
+            "focus": "tripwire"
         },
         4: {
-            "title": "Reset-protocol",
-            "instruction": "Bouw een 2-minuten reset in na elke zware call of meeting. "
-                           "Stand up, 3 diepe ademhalingen, schouders los.",
+            "title": "Daglogboek — avondprotocol",
+            "instruction": (
+                "Vanavond: zet 2 minuten apart en beantwoord drie vragen in je notitieboek of telefoon: "
+                "1. Was er vandaag een moment van druk? Wanneer? "
+                "2. Wat deed mijn systeem? (freeze / force / chaos) "
+                "3. Wat was mijn eerste fysieke signaal? "
+                "Niet analyseren. Niet beoordelen. Gewoon zien. Doe dit elke avond tot dag 5."
+            ),
             "duration_min": 2,
-            "focus": "herstel"
+            "focus": "daglogboek"
         },
         5: {
-            "title": "Weekreflectie",
-            "instruction": "Vul je eerste wekelijkse check-in in. "
-                           "Geef jezelf een score 1-10 en schrijf 1 zin: wat heeft deze week je composure getest?",
+            "title": "Week 1 check-in + livesessie prep",
+            "instruction": (
+                "Check-in: geef jezelf een score 1-10 voor deze week en schrijf 1 zin: "
+                "wat heeft deze week jouw composure getest? "
+                "Kies ook welke situatie je wil bespreken in de live Zoom sessie — "
+                "niet de veiligste, maar de situatie waarvan je het meest wil leren."
+            ),
             "duration_min": 10,
             "focus": "reflectie"
         },
     },
+    # -------------------------------------------------------------------
+    # Week 2 — RESET: "Return to control while the pressure is still on"
+    # Kernframework: R·E·S·E·T
+    #   R — Recognise (tripwire)
+    #   E — Exhale (4 in, 6 uit)
+    #   S — Scan (feit vs. dreigingssignaal)
+    #   E — Elect (kies bewust je volgende actie)
+    #   T — Take Action (voer uit vanuit controle)
+    # Dagelijks: 1 geplande RESET vóór moeilijk gesprek, meeting of beslissing
+    # -------------------------------------------------------------------
     2: {
         1: {
-            "title": "Drukprofiel",
-            "instruction": "Maak een lijst van je top 3 stressoren op het werk. "
-                           "Rangschik op impact. Welke kun jij beinvloeden, welke niet?",
-            "duration_min": 10,
-            "focus": "bewustwording"
+            "title": "Het R·E·S·E·T Framework leren",
+            "instruction": (
+                "Week 2 geeft je een tool, geen theorie. Het R·E·S·E·T Framework: "
+                "R — RECOGNISE: merk je tripwire op (je persoonlijke alarmsignaal uit week 1). "
+                "E — EXHALE: adem 4 tellen in, 6 tellen uit. Één keer is genoeg — dit activeert je parasympatisch zenuwstelsel. "
+                "S — SCAN: wat gebeurt er werkelijk? Scheid feiten van dreigingssignalen. "
+                "E — ELECT: kies je volgende actie bewust — niet reactief. "
+                "T — TAKE ACTION: voer uit. Spreek, beslis, of pauzeer — maar kies het. "
+                "Doe de RESET nu, op dit moment. Noteer hoe het voelde in 1 zin."
+            ),
+            "duration_min": 5,
+            "focus": "RESET-framework"
         },
         2: {
-            "title": "Grondingsoefening",
-            "instruction": "5-4-3-2-1 techniek: benoem 5 dingen die je ziet, 4 die je hoort, "
-                           "3 die je voelt, 2 die je ruikt, 1 die je proeft.",
-            "duration_min": 3,
-            "focus": "regulatie"
+            "title": "RESET vóór een moeilijk gesprek",
+            "instruction": (
+                "Kies vandaag één meeting, call of gesprek waarbij je vooraf spanning voelt. "
+                "Voer de volledige R·E·S·E·T uit 5 minuten voor het begint — niet erna, niet tijdens. Ervoor. "
+                "Na afloop: zat je anders in de situatie? Eén woord is genoeg als notitie."
+            ),
+            "duration_min": 5,
+            "focus": "RESET-toepassing"
         },
         3: {
-            "title": "Grenzen verkennen",
-            "instruction": "Wanneer zei jij deze week 'ja' terwijl je 'nee' bedoelde? "
-                           "Schrijf op hoe je dat de volgende keer anders aanpakt.",
-            "duration_min": 5,
-            "focus": "grenzen"
+            "title": "Beweging als regulatie-instrument",
+            "instruction": (
+                "Het RESET Framework werkt omdat het je fysiologie verandert — niet je gedachten. "
+                "Beweging versterkt dat effect. Bouw vandaag een fysieke onderbreking in na een zware periode: "
+                "10 minuten lopen, traplopen, buiten staan. Geen sport nodig. Gewoon bewegen. "
+                "Noteer het verschil in je staat daarna in 1 zin."
+            ),
+            "duration_min": 10,
+            "focus": "fysiologie"
         },
         4: {
-            "title": "Prestatieritueel",
-            "instruction": "Ontwerp een 5-minuten ochtendritueel voor topperformance. "
-                           "Voer het vandaag uit en noteer hoe je dag verliep.",
+            "title": "RESET vóór een beslissing",
+            "instruction": (
+                "Gebruik R·E·S·E·T vandaag vóór een beslissing die je moet nemen — klein of groot. "
+                "Niet achteraf. Ervoor. "
+                "Noteer: hoe helder voelde de beslissing na de RESET vergeleken met jouw normale manier? "
+                "Een beslissing vanuit controletoestand is altijd beter dan een reactie vanuit drukrespons."
+            ),
             "duration_min": 5,
-            "focus": "performance"
+            "focus": "RESET-beslissing"
         },
         5: {
-            "title": "Weekreflectie week 2",
-            "instruction": "Check-in: score 1-10. Focus: heb je dit week grenzen gesteld? "
-                           "Zo ja, hoe voelde dat? Zo nee, wat hield je tegen?",
+            "title": "Week 2 check-in",
+            "instruction": (
+                "Check-in: score 1-10. "
+                "Schrijf 2 zinnen: wanneer heb je R·E·S·E·T gebruikt deze week, en wat merkte je? "
+                "Als je hem niet hebt gebruikt — wat hield je tegen? Dat is ook waardevolle data. "
+                "Volgende week: beslissen terwijl het systeem actief is."
+            ),
             "duration_min": 10,
             "focus": "reflectie"
         },
     },
+    # -------------------------------------------------------------------
+    # Week 3 — DECIDE: "Make clear decisions under real pressure"
+    # Kernframework: D·E·C·I·D·E
+    #   D — Detect (urgent of voelt urgent?)
+    #   E — Exhale (RESET eerst — altijd)
+    #   C — Clarify (beslissing in 1 zin)
+    #   I — Identify (min. 3 opties)
+    #   D — Decide (commit)
+    #   E — Execute
+    # Dagelijks: 1 beslissing nemen met D·E·C·I·D·E structuur
+    # -------------------------------------------------------------------
     3: {
         1: {
-            "title": "Beslissen onder druk",
-            "instruction": "Benoem een beslissing die je dit week moet nemen. "
-                           "Schrijf de opties op terwijl je 10 diepe ademhalingen doet. Beslissing helder?",
+            "title": "Het D·E·C·I·D·E Framework leren",
+            "instruction": (
+                "Slechte beslissingen onder druk worden niet gemaakt door domme mensen. "
+                "Ze worden gemaakt door slimme mensen wier beslissingsproces is gekaapt door drukrespons. "
+                "Het D·E·C·I·D·E Framework: "
+                "D — DETECT: is dit echt urgent, of voelt het urgent? Vraag: wat gebeurt er als ik 30 seconden wacht? "
+                "E — EXHALE: RESET eerst. Altijd. Een beslissing vanuit drukrespons is een reactie, geen beslissing. "
+                "C — CLARIFY: wat is de werkelijke vraag? Formuleer de beslissing in 1 zin. "
+                "I — IDENTIFY: benoem minimaal 3 opties — ook imperfecte. De derde optie is vaak de beste. "
+                "D — DECIDE: kies. Commit. Een beslissing is altijd beter dan verlamming. "
+                "E — EXECUTE: voer uit. "
+                "Pas D·E·C·I·D·E nu toe op één beslissing die je vandaag hebt."
+            ),
             "duration_min": 10,
-            "focus": "besluitvorming"
+            "focus": "DECIDE-framework"
         },
         2: {
-            "title": "Lichaamssignalen",
-            "instruction": "Scan je lichaam 3 keer vandaag (ochtend, middag, avond). "
-                           "Waar zit spanning? Noteer het patroon.",
-            "duration_min": 3,
-            "focus": "lichaamsbesef"
+            "title": "90-seconden beslissing",
+            "instruction": (
+                "Kies een beslissing die je al uitstelt. Geef jezelf exact 90 seconden. "
+                "Doorloop D·E·C·I·D·E. Beslis. "
+                "Schrijf daarna op: bij welke stap liep je vast? "
+                "Tijdsdruk verbetert beslissingen niet — maar het onthult precies waar je stopt."
+            ),
+            "duration_min": 5,
+            "focus": "beslissingsdiscipline"
         },
         3: {
-            "title": "Moeilijk gesprek",
-            "instruction": "Voer vandaag een gesprek dat je al uitstelt. "
-                           "Prep: 3 zinnen maximaal. Direct, respectvol, helder.",
-            "duration_min": 15,
-            "focus": "communicatie"
+            "title": "Moeilijk gesprek — voer het vandaag",
+            "instruction": (
+                "Er is een gesprek dat je uitstelt. Vandaag doe je het. "
+                "Prep: schrijf max 3 zinnen op — wat je wil zeggen, direct, respectvol, helder. "
+                "Doe R·E·S·E·T vlak voor het gesprek. "
+                "Daarna: wat merkte je in je lichaam? Was dit een freeze-, force- of chaos-situatie?"
+            ),
+            "duration_min": 10,
+            "focus": "communicatie-onder-druk"
         },
         4: {
-            "title": "Energiemanagement",
-            "instruction": "Blokkeer 2 uur ononderbroken focustijd in je agenda. "
-                           "Telefoon uit, notificaties uit. Wat bereik je?",
-            "duration_min": 120,
-            "focus": "focus"
+            "title": "Beslislog — real-time scenario-analyse",
+            "instruction": (
+                "Houd vandaag een beslislog bij. Noteer voor elke beslissing: "
+                "1. Was het echt urgent of voelde het urgent? "
+                "2. Hoeveel opties had je? "
+                "3. Welk drukpatroon (freeze/force/chaos) voelde je? "
+                "Aan het einde van de dag zie je patronen die je normaal nooit opmerkt."
+            ),
+            "duration_min": 5,
+            "focus": "scenario-analyse"
         },
         5: {
-            "title": "Weekreflectie week 3",
-            "instruction": "Check-in: score 1-10. Focus: welke situatie deze week testte jouw composure het meest? "
-                           "Hoe reageerde jij versus hoe wilde jij reageren?",
+            "title": "Week 3 check-in",
+            "instruction": (
+                "Check-in: score 1-10. "
+                "Schrijf 2 zinnen: welke situatie testte jouw composure het meest? "
+                "Hoe reageerde jij versus hoe wilde jij reageren? "
+                "Het verschil tussen reactie en respons — dat is precies wat week 3 over gaat."
+            ),
             "duration_min": 10,
             "focus": "reflectie"
         },
     },
+    # -------------------------------------------------------------------
+    # Week 4 — TRANSFER: "Your COMPOSURE Protocol meets your real world"
+    # Kernthema: persoonlijk COMPOSURE Protocol, Protocol Builder, terugvalherkenning
+    # Volledig protocol: SCAN + RESET + DECIDE + TRANSFER
+    # Protocol Builder — 4 vragen per situatie:
+    #   1. Wat is de situatie? (precies benoemen)
+    #   2. Hoe voelt mijn tripwire hier?
+    #   3. Welke RESET gebruik ik? (volledig of R+E verkorte versie)
+    #   4. Wat is mijn beslisval? (waar ga ik de mist in?)
+    # Dagelijks: protocol toepassen en 1 situatie documenteren
+    # -------------------------------------------------------------------
     4: {
         1: {
-            "title": "Integratie",
-            "instruction": "Kijk terug op 3 weken COMPOSURE. Welke 3 tools gebruik jij nu standaard? "
-                           "Schrijf ze op en commit je eraan voor de komende maand.",
+            "title": "Jouw 3 meest kritische situaties",
+            "instruction": (
+                "Week 4 gaat niet over nieuwe tools. Het gaat over transfer — "
+                "alles wat je hebt gebouwd toepassen in de situaties die er het meest toe doen. "
+                "Benoem je 3 hoogrisicosituaties: niet 'onder druk', maar precies: "
+                "'De maandagse partnermeeting waar mijn autoriteit in twijfel wordt getrokken.' "
+                "'Het gesprek met mijn CFO als cijfers tegenvallen.' "
+                "Vaag is geen doel. Precies is het doel."
+            ),
             "duration_min": 10,
-            "focus": "integratie"
+            "focus": "situatie-identificatie"
         },
         2: {
-            "title": "Tegenslag-protocol",
-            "instruction": "Ontwerp je eigen tegenslag-protocol: wat doe jij de eerste 10 minuten "
-                           "na een serieuze tegenslag? Concreet, uitvoerbaar.",
-            "duration_min": 10,
-            "focus": "veerkracht"
+            "title": "Protocol Builder — situatie 1",
+            "instruction": (
+                "Bouw vandaag het COMPOSURE Protocol voor je eerste kritische situatie. "
+                "4 vragen: "
+                "1. Wat is de situatie precies? (1 zin) "
+                "2. Hoe voelt mijn tripwire in deze situatie? (kan anders zijn dan normaal) "
+                "3. Welke RESET gebruik ik? Volledige R·E·S·E·T of verkorte R+E? (ken de versie van tevoren) "
+                "4. Wat is mijn beslisval hier? (waar ga ik de mist in in deze specifieke context?) "
+                "Dit document presenteer je in de livesessie."
+            ),
+            "duration_min": 15,
+            "focus": "protocol-builder"
         },
         3: {
-            "title": "Anderen onder druk",
-            "instruction": "Observeer vandaag iemand in je omgeving die onder druk staat. "
-                           "Wat zie je? Hoe zou jij hen helpen met wat je hebt geleerd?",
-            "duration_min": 5,
-            "focus": "leiderschap"
-        },
-        4: {
-            "title": "Je COMPOSURE-verklaring",
-            "instruction": "Schrijf in 3 zinnen: wie ben jij nu onder druk, vergeleken met 4 weken geleden? "
-                           "Dit is je COMPOSURE-verklaring.",
-            "duration_min": 10,
-            "focus": "identiteit"
-        },
-        5: {
-            "title": "Eindreflectie",
-            "instruction": "Finale check-in: score 1-10. Wat neem je mee? Wat laat je achter? "
-                           "Gefeliciteerd met het afronden van COMPOSURE Cohort 1.",
-            "duration_min": 15,
-            "focus": "afsluiting"
-        },
-    },
-}
-
-SIMPLIFIED_TASK = {
-    "title": "Mikro-reset",
-    "instruction": "Jij hebt het moeilijk deze week -- dat is normaal. "
-                   "Een taak voor vandaag: zet een timer van 5 minuten, loop naar buiten, "
-                   "adem bewust. Geen output, geen reflectie. Gewoon bewegen.",
-    "duration_min": 5,
-    "focus": "herstel",
-    "simplified": True,
-    "message": "We scalen vandaag terug. Jouw energie is belangrijker dan het programma."
-}
-
-# -------------------------------------------------------------------
-# Tools
-# -------------------------------------------------------------------
-
-def get_participant_task(
-    participant_id: str,
-    week_nummer: int,
-    dag_nummer: int,
-    laatste_checkin_score: float = None
-) -> dict:
-    """
-    Haal de dagtaak op voor een deelnemer.
-    Spec: 'Dagelijkse taak sturen op basis van weeknummer'
-          'Taak aanpassen op basis van check-in score'
-
-    Args:
-        participant_id: ID van de deelnemer
-        week_nummer: Huidige week (1-4)
-        dag_nummer: Dag van de week (1-5)
-        laatste_checkin_score: Score van laatste check-in (1-10), of None
-    Returns:
-        Taak dict met title, instruction, duration_min
-    """
-    # Spec: 'Geen taak buiten programmaduur'
-    if week_nummer > 4 or week_nummer < 1:
-        return {
-            "task": None,
-            "program_ended": week_nummer > 4,
-            "message": (
-                "Het COMPOSURE programma is afgerond. Gefeliciteerd met week 4!"
-                if week_nummer > 4
-                else "Het programma is nog niet gestart."
-            )
-        }
-
-    # Zorg dat dag geldig is
-    dag = max(1, min(5, dag_nummer))
-
-    # Spec: 'Taak aanpassen op basis van check-in score'
-    if laatste_checkin_score is not None and laatste_checkin_score < 5:
-        task = SIMPLIFIED_TASK.copy()
-        task["week_nummer"] = week_nummer
-        task["dag_nummer"] = dag
-        task["participant_id"] = participant_id
-        return {"task": task, "adapted": True}
-
-    task = COMPOSURE_TASKS.get(week_nummer, {}).get(dag, {})
-    if not task:
-        return {"task": None, "message": f"Geen taak gevonden voor week {week_nummer}, dag {dag}"}
-
-    return {
-        "task": {
-            **task,
-            "week_nummer": week_nummer,
-            "dag_nummer": dag,
-            "participant_id": participant_id
-        },
-        "adapted": False
-    }
-
-
-def send_daily_task(
-    email_placeholder: str,
-    participant_id: str,
-    task: dict,
-    environment: str = "localhost"
-) -> dict:
-    """
-    Stuur dagtaak naar deelnemer.
-    Spec: 'Taak geblokkeerd in localhost omgeving'
-
-    Args:
-        email_placeholder: [[EMAIL]] placeholder -- nooit ruw emailadres
-        participant_id: ID van de deelnemer
-        task: Taak dict van get_participant_task
-        environment: 'localhost' of 'production'
-    Returns:
-        Status van verzending
-    """
-    # Spec: Policy -- geen mail vanuit localhost
-    if environment == "localhost":
-        return {
-            "success": False,
-            "blocked": True,
-            "reason": "Tool geblokkeerd in localhost",
-            "log": f"[POLICY] send_daily_task geblokkeerd voor {email_placeholder} in localhost"
-        }
-
-    task_title = task.get("title", "Dagtaak")
-    week = task.get("week_nummer", "?")
-    dag = task.get("dag_nummer", "?")
-
-    print(f"[EMAIL] Dagtaak week {week} dag {dag}: '{task_title}' -> {email_placeholder}")
-    return {
-        "success": True,
-        "recipient": email_placeholder,
-        "subject": f"COMPOSURE Week {week} Dag {dag}: {task_title}",
-        "task_title": task_title,
-        "participant_id": participant_id
-    }
-
-
-def get_current_dag_nummer() -> dict:
-    """
-    Geeft huidige dag van de week terug (1=maandag, 5=vrijdag).
-    Weekends tellen als dag 5 (vrijdagsreflectie).
-    """
-    dag = datetime.now().weekday() + 1  # 0=ma -> 1
-    dag = min(dag, 5)  # weekend = vrijdag
-    return {"dag_nummer": dag, "weekday_name": datetime.now().strftime("%A")}
-
-
-# -------------------------------------------------------------------
-# Daily Task Agent definitie
-# -------------------------------------------------------------------
-
-DAILY_TASK_AGENT_INSTRUCTION = """
-Je bent de Daily Task Agent van het COMPOSURE coaching cohort.
-
-Jouw taak: stuur elke werkdag de juiste micro-taak naar de deelnemer.
-
-REGELS:
-1. Gebruik ALTIJD [[EMAIL]] als placeholder -- stuur NOOIT een ruw emailadres door
-2. Haal eerst de huidige dag op via get_current_dag_nummer
-3. Haal dan de taak op via get_participant_task (geef week_nummer, dag_nummer en laatste check-in score mee)
-4. Stuur de taak via send_daily_task
-5. Als week_nummer > 4: stuur GEEN taak, maar een afsluitingsbericht
-
-Bij een lage check-in score (onder 5): de agent past automatisch de taak aan.
-Meld dit aan de deelnemer: "We schalen vandaag terug -- jouw energie gaat voor."
-"""
-
-
-def create_daily_task_agent() -> LlmAgent:
-    """Maak de daily task agent aan met tools."""
-    return LlmAgent(
-        name="daily_task_agent",
-        model="gemini-2.0-flash",
-        instruction=DAILY_TASK_AGENT_INSTRUCTION,
-        tools=[
-            get_current_dag_nummer,
-            get_participant_task,
-            send_daily_task,
-        ],
-        description="Stuurt dagelijkse COMPOSURE micro-taken op basis van week, dag en check-in score."
-    )
-
-
-# -------------------------------------------------------------------
-# Smoke test
-# -------------------------------------------------------------------
-
-async def run_daily_task_test():
-    """Smoke test -- geen Gemini API nodig."""
-    print("\n=== TEST: get_participant_task ===")
-
-    # Normaal geval
-    result = get_participant_task("P-ABC123", week_nummer=1, dag_nummer=3)
-    print(f"Week 1, dag 3: {result['task']['title']}")
-
-    # Lage score
-    result = get_participant_task("P-ABC123", week_nummer=2, dag_nummer=4, laatste_checkin_score=3.5)
-    print(f"Lage score: {result['task']['title']} (adapted={result['adapted']})")
-
-    # Buiten programma
-    result = get_participant_task("P-ABC123", week_nummer=5, dag_nummer=1)
-    print(f"Week 5: {result['message']}")
-
-    # Localhost blokkade
-    task = COMPOSURE_TASKS[1][1]
-    result = send_daily_task("[[EMAIL]]", "P-ABC123", task, environment="localhost")
-    print(f"Localhost blokkade: blocked={result['blocked']}, reason={result['reason']}")
-
-    print("\n OK -- daily task agent tools werken correct")
-
-
-if __name__ == "__main__":
-    asyncio.run(run_daily_task_test())
+            "title": 

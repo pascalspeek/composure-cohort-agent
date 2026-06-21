@@ -29,60 +29,88 @@ _checkins: dict[str, list[dict]] = {}  # participant_id -> lijst check-ins
 # -------------------------------------------------------------------
 
 FEEDBACK_TEMPLATES = {
+    # Week 1 — SCAN: patroonherkenning, tripwire, daglogboek
     1: {
         "hoog": (
-            "Sterke eerste week. Score {score}/10 laat zien dat je al bewust bent van je eigen drukpatronen. "
-            "Dat bewustzijn is de basis van alles. Volgende week gaan we dieper in op regulatietechnieken."
+            "Week 1 SCAN, score {score}/10. "
+            "Je ziet je patroon al scherp -- freeze, force of chaos. Dat bewustzijn is geen kleine stap. "
+            "De meeste mensen reageren hun hele leven op druk zonder ooit precies te zien wat er gebeurt. "
+            "Jij hebt je tripwire gevonden. Week 2 geeft je een tool om er iets mee te doen: de RESET."
         ),
         "middel": (
-            "Solide start, score {score}/10. Bewustwording kost energie -- dat is normaal voor week 1. "
-            "Blijf de drukbarometer bijhouden. Patronen worden pas zichtbaar als je ze consistent noteert."
+            "Week 1 SCAN, score {score}/10. "
+            "Bewustwording kost energie -- zeker in de eerste week. "
+            "Blijf het daglogboek bijhouden. Patronen worden pas zichtbaar als je ze consistent noteert. "
+            "Eén notitie per avond. Meer hoeft niet. Week 2: het R·E·S·E·T Framework."
         ),
         "laag": (
-            "Score {score}/10 -- eerlijk, en dat waardeer ik. Week 1 is confronterend. "
-            "We schalen week 2 iets terug zodat je vanuit een stabielere basis verder bouwt."
+            "Week 1 SCAN, score {score}/10 -- eerlijk, en dat waardeer ik. "
+            "Week 1 is confronterend: je ziet dingen die je liever niet zag. Dat is precies de bedoeling. "
+            "We schalen week 2 iets terug zodat je vanuit een stabielere basis verder bouwt. "
+            "Stuur me even een bericht voor de groepssessie als je wil praten."
         ),
     },
+    # Week 2 — RESET: R·E·S·E·T Framework, fysiologie, beweging
     2: {
         "hoog": (
-            "Week 2, score {score}/10. De gronding werkt voor jou. "
-            "Goed dat je grenzen begint te verkennen -- dat is waar de echte winst zit voor ondernemers."
+            "Week 2 RESET, score {score}/10. "
+            "De R·E·S·E·T werkt voor jou. Je herkent je tripwire en je gebruikt hem als startpunt. "
+            "Dat is precies wat het framework bedoelt: niet kalmte, maar controle terwijl de druk aanwezig is. "
+            "Week 3 bouwt hierop: beslissen vanuit reset-toestand met het D·E·C·I·D·E Framework."
         ),
         "middel": (
-            "Score {score}/10. Grenzen stellen is het moeilijkste onderdeel van COMPOSURE. "
-            "Je bent er mee bezig -- dat telt. Week 3 pakken we beslissen onder druk aan."
+            "Week 2 RESET, score {score}/10. "
+            "De RESET is een vaardigheid -- je bouwt hem. Dat kost herhaling, niet perfectie. "
+            "Je bent ermee bezig -- dat telt. Week 3 pakken we beslissen onder druk aan: "
+            "RESET is de voorbereiding, DECIDE is wat erop volgt."
         ),
         "laag": (
-            "Score {score}/10. Iets houdt je tegen. In week 3 gaan we daar direct naar kijken. "
-            "Stuur me even een bericht als je wil praten voor de groepssessie."
+            "Week 2 RESET, score {score}/10. "
+            "Iets houdt je tegen. De RESET werkt alleen als je hem ook werkelijk inzet -- "
+            "niet pas nadat de situatie voorbij is. Dat is de moeilijkste stap. "
+            "In week 3 kijken we daar direct naar. Stuur me een bericht als je wil praten voor de sessie."
         ),
     },
+    # Week 3 — DECIDE: D·E·C·I·D·E Framework, beslissen onder druk
     3: {
         "hoog": (
-            "Score {score}/10 in week 3 -- je prestatierituelen werken. "
-            "Je communiceert directer en besluit sneller. Dat zie ik in de check-ins terug."
+            "Week 3 DECIDE, score {score}/10. "
+            "Je besluit vanuit controletoestand -- dat is het doel. "
+            "Detect, Exhale, Clarify, Identify, Decide, Execute: je hebt het schema en je gebruikt het. "
+            "Week 4 is transfer: het protocol bouwen voor jouw specifieke hoogrisicosituaties."
         ),
         "middel": (
-            "Score {score}/10. Week 3 is het zwaarste -- beslissen en communiceren onder druk tegelijk. "
-            "Je bent op koers. Week 4 is integratie: alles komt samen."
+            "Week 3 DECIDE, score {score}/10. "
+            "Week 3 is het zwaarste -- beslissen en communiceren onder druk tegelijk. "
+            "Je bent op koers. Het D·E·C·I·D·E Framework wordt scherper met elke toepassing. "
+            "Week 4 is integratie: alles komt samen in jouw persoonlijk COMPOSURE Protocol."
         ),
         "laag": (
-            "Score {score}/10. Moeilijke week. Dat hoort bij het proces. "
-            "In week 4 integreren we alleen wat al werkt voor jou -- geen nieuwe technieken."
+            "Week 3 DECIDE, score {score}/10. "
+            "Moeilijke week. Dat hoort bij het proces. "
+            "In week 4 integreren we alleen wat al werkt voor jou -- geen nieuwe technieken. "
+            "Je Protocol Builder bouwen we op jouw sterke punten, niet op wat nog ontbreekt."
         ),
     },
+    # Week 4 — TRANSFER: persoonlijk COMPOSURE Protocol, Protocol Builder
     4: {
         "hoog": (
-            "Score {score}/10 in de laatste week. Je COMPOSURE-verklaring zal sterk zijn. "
-            "Dit is wie je nu bent onder druk. Draag het."
+            "Week 4 TRANSFER, score {score}/10. "
+            "Je COMPOSURE Protocol staat. SCAN, RESET, DECIDE, TRANSFER -- "
+            "je hebt ze alle vier getest onder echte condities. "
+            "Dit is wie je nu bent onder druk. Niet wie je wil worden. Wie je nu al bent. Draag het."
         ),
         "middel": (
-            "Score {score}/10. Vier weken geleden was dit anders. "
-            "Je hebt tools, je hebt inzicht, je hebt bewijs dat het werkt. Dat neemt niemand je meer af."
+            "Week 4 TRANSFER, score {score}/10. "
+            "Vier weken geleden was dit anders. "
+            "Je hebt je tripwire, je hebt R·E·S·E·T, je hebt D·E·C·I·D·E, je hebt je protocol. "
+            "Dat neemt niemand je meer af. Transfer is geen eindpunt -- het is hoe je nu opereert."
         ),
         "laag": (
-            "Score {score}/10 -- en toch heb je het volgehouden. Dat zegt meer dan een hoge score. "
-            "COMPOSURE gaat over doen, niet over perfect zijn. Je hebt gedaan."
+            "Week 4 TRANSFER, score {score}/10 -- en toch heb je het volgehouden. "
+            "Dat zegt meer dan een hoge score. "
+            "COMPOSURE gaat over doen, niet over perfect zijn. "
+            "Je hebt de tools. Je weet wanneer ze nodig zijn. Dat is het begin, niet het einde."
         ),
     },
 }
@@ -292,49 +320,4 @@ def create_checkin_agent() -> LlmAgent:
     return LlmAgent(
         name="checkin_agent",
         model="gemini-2.0-flash",
-        instruction=CHECKIN_AGENT_INSTRUCTION,
-        tools=[
-            submit_checkin,
-            send_checkin_feedback,
-            get_checkin_history,
-            notify_coach_low_score,
-        ],
-        description="Verwerkt COMPOSURE wekelijkse check-ins: opslaan, feedback genereren, coach-alerts bij lage scores."
-    )
-
-
-# -------------------------------------------------------------------
-# Smoke test
-# -------------------------------------------------------------------
-
-async def run_checkin_test():
-    print("\n=== TEST 1: Normale check-in week 2, score 7 ===")
-    result = submit_checkin("P-ABC123", week_nummer=2, score=7.0, notitie="Grenzen stellen lukt beter")
-    print(f"Success: {result['success']}")
-    print(f"Feedback preview: {result['checkin']['feedback'][:100]}...")
-
-    print("\n=== TEST 2: Lage score zonder notitie ===")
-    result = submit_checkin("P-ABC123", week_nummer=3, score=3.0)
-    print(f"Needs clarification: {result.get('needs_clarification')}")
-    print(f"Message: {result['message']}")
-
-    print("\n=== TEST 3: Coach ziet alle check-ins ===")
-    result = get_checkin_history("COACH-1", "P-ABC123", requester_role="coach")
-    print(f"Check-ins gevonden: {result['count']}, gemiddelde: {result['gemiddelde_score']}")
-
-    print("\n=== TEST 4: Deelnemer probeert andere check-in te zien ===")
-    result = get_checkin_history("P-XYZ999", "P-ABC123", requester_role="deelnemer")
-    print(f"Blocked: {result['blocked']}, reason: {result['reason']}")
-
-    print("\n=== TEST 5: Lage score coach alert ===")
-    result = submit_checkin("P-DEF456", week_nummer=1, score=2.5, notitie="Heel zware week gehad")
-    print(f"Low score alert: {result.get('low_score_alert')}")
-    if result.get("low_score_alert"):
-        alert = notify_coach_low_score("P-DEF456", week_nummer=1, score=2.5)
-        print(f"Coach gealerteerd: {alert['alerted']}")
-
-    print("\n OK -- check-in agent tools werken correct")
-
-
-if __name__ == "__main__":
-    asyncio.run(run_checkin_test())
+        instruction=CHECKIN_A

@@ -71,6 +71,16 @@ Zodat ik consistent vooruitgang boek binnen mijn week
     Then wordt er geen taak gestuurd
     And ontvangt de deelnemer een afsluiting van het programma
 
+### Scenario: Deelnemer heeft geen check-in ingediend na dag 5
+
+    Given een deelnemer met profiel week_nummer = 2
+    And het is dag 5 of later van de week
+    And de deelnemer heeft GEEN check-in ingediend voor week 2
+    When de daily task agent of coordinator de status controleert
+    Then stuurt de coordinator een herinneringsbericht naar de deelnemer
+    And bevat het bericht een aanmoediging en de instructie voor de check-in van week 2
+    And wordt de coach op de hoogte gesteld dat deelnemer "[[NAAM]]" nog geen check-in heeft ingediend
+
 ### Scenario: Taak geblokkeerd in localhost omgeving
 
     Given de omgeving is "localhost"
