@@ -1,5 +1,5 @@
-# policies.yaml — Structural gating rules for the Shopping Assistant
-# Source of truth: specs/shopping_assistant.md (Security & Guardrails feature)
+# policies.yaml — Structural gating rules for COMPOSURE Cohort Agent
+# Source of truth: specs/cohort_agent.md
 #
 # Layer 1: Environment blocks  → fast, deterministic
 # Layer 2: Role permissions    → fast, deterministic
@@ -8,37 +8,46 @@
 environments:
   localhost:
     blocked_tools:
-      - checkout          # No real orders on localhost (Gherkin: Scenario "Checkout blocked in localhost")
-      - send_email        # No outbound mail from dev environment
+      - send_welcome_email      # No outbound mail in dev
+      - send_daily_task         # No outbound mail in dev
+      - send_checkin_feedback   # No outbound mail in dev
 
   production:
-    blocked_tools: []     # All tools potentially allowed (role decides)
+    blocked_tools: []           # All tools potentially allowed (role decides)
 
 roles:
-  viewer:
+  deelnemer:
     allowed_tools:
-      - product_search
-      - price_compare
-    # Cannot: add_to_cart, checkout, send_email
+      - get_own_profile         # Mag eigen profiel inzien
+      - get_daily_task          # Mag eigen dagtaak ophalen
+      - submit_checkin          # Mag check-in indienen
+    # Cannot: get_all_profiles, send_*, admin_tools
 
-  buyer:
+  coach:
     allowed_tools:
-      - product_search
-      - price_compare
-      - add_to_cart
-      - checkout
-    # Cannot: send_email (admin only)
+      - get_own_profile
+      - get_all_profiles        # Coach ziet alle deelnemers
+      - get_daily_task
+      - submit_checkin
+      - send_daily_task         # Coach kan taken sturen
+      - send_checkin_feedback   # Coach kan feedback sturen
+      - get_checkin_history     # Coach ziet voortgang
+    # Cannot: admin_tools, delete_participant
 
   admin:
     allowed_tools:
-      - "*"               # All tools — still subject to semantic check
+      - "*"                     # Alle tools — nog steeds onderworpen aan semantic check
 
 pii_patterns:
-  # Regex patterns flagged by structural pre-check before Gemini semantic check
-  # Saves tokens for obvious violations
+  # Regex patterns die worden geflagged vóór Gemini semantic check
+  # Spaart tokens voor evidente schendingen
   - pattern: '[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}'
-    description: "Raw email address"
+    description: "Ruw e-mailadres (gebruik [[EMAIL]] placeholder)"
   - pattern: '\b\d{4}[\s\-]?\d{4}[\s\-]?\d{4}[\s\-]?\d{4}\b'
-    description: "Credit card number"
+    description: "Creditcardnummer"
   - pattern: '\b[A-Z]{2}\d{6,9}\b'
-    description: "Passport number pattern"
+    description: "Paspoortnummer"
+  - pattern: '\b\d{3}[\s\-]?\d{2}[\s\-]?\d{4}\b'
+    description: "BSN/SSN patroon"
+  - pattern: '\b06[\s\-]?\d{8}\b|\b\+31[\s\-]?6[\s\-]?\d{8}\b'
+    description: "Nederlands mobiel nummer"
