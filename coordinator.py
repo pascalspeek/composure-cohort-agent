@@ -20,7 +20,7 @@ import os
 from google.adk.agents import LlmAgent
 from google.adk.tools import AgentTool
 from google.adk.runners import InMemoryRunner
-from google.adk.sessions import InMemorySessionService
+from google.genai.types import Content, Part
 
 from agents.intake_agent import create_intake_agent
 from agents.daily_task_agent import create_daily_task_agent
@@ -120,11 +120,12 @@ async def run_demo():
     from google import genai
     client = genai.Client(api_key=api_key)
 
-    session_service = InMemorySessionService()
+    # ADK 2.3.0: InMemoryRunner heeft ingebouwde session_service
+    # Geen session_service als argument meegeven
     coordinator = create_coordinator()
-    runner = InMemoryRunner(agent=coordinator, session_service=session_service)
+    runner = InMemoryRunner(agent=coordinator, app_name="composure_cohort")
 
-    session = await session_service.create_session(
+    session = await runner.session_service.create_session(
         app_name="composure_cohort",
         user_id="demo_user"
     )
@@ -154,11 +155,14 @@ async def run_demo():
         print(f"Input: {prompt[:80]}...")
         print()
 
+        # ADK 2.3.0: new_message moet een Content object zijn, geen string
+        message = Content(role="user", parts=[Part(text=prompt)])
+
         try:
             async for event in runner.run_async(
                 user_id="demo_user",
                 session_id=session.id,
-                new_message=prompt
+                new_message=message
             ):
                 if hasattr(event, 'content') and event.content:
                     for part in event.content.parts:
